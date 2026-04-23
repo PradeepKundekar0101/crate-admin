@@ -62,7 +62,7 @@ export default function LoginPage() {
           }}>C</div>
           <div style={{ color: '#fff' }}>Crate<span style={{ fontWeight: 400, opacity: 0.7, marginLeft: 2 }}>/admin</span></div>
         </div>
-        <div style={{ flex: 1, display: 'flex', flexDirection: 'column', justifyContent: 'center', maxWidth: 440, position: 'relative' }}>
+        <div className="login-hero-body" style={{ display: 'flex', flexDirection: 'column', justifyContent: 'center', maxWidth: 440, position: 'relative', padding: '12px 0' }}>
           <div style={{ fontSize: 13, opacity: 0.85, marginBottom: 14, letterSpacing: '0.08em', textTransform: 'uppercase' }}>Merchant console · v4.2</div>
           <h2 style={{ fontSize: 'clamp(28px, 6vw, 44px)', fontWeight: 600, letterSpacing: '-0.03em', lineHeight: 1.1, margin: '0 0 18px' }}>
             Run your whole storefront from one warm, quiet cockpit.
@@ -96,7 +96,10 @@ export default function LoginPage() {
         </div>
       </div>
 
-      <div style={{ flex: 1, display: 'flex', alignItems: 'center', justifyContent: 'center', padding: 'clamp(20px,5vw,40px)', background: 'var(--bg)', minWidth: 0 }}>
+      <div
+        className="login-form-panel"
+        style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', padding: 'clamp(20px,5vw,40px)', background: 'var(--bg)', minWidth: 0, boxSizing: 'border-box' }}
+      >
         <div style={{ width: '100%', maxWidth: 420 }}>
           <div style={{ fontSize: 12, color: 'var(--ink-3)', marginBottom: 8, letterSpacing: '0.08em', textTransform: 'uppercase' }}>Welcome back</div>
           <h1 style={{ fontSize: 34, fontWeight: 600, letterSpacing: '-0.02em', margin: '0 0 8px' }}>Sign in to Crate</h1>

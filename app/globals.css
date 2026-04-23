@@ -151,27 +151,67 @@ body {
   }
 }
 
-/* Login: stack on small screens, split from ~900px */
+/* Login page
+   ---------------------------------------------------------------------
+   Mobile: hero stacks on top with capped height, sign-in panel below.
+   Desktop (>= 900px): two columns (hero left, form right).
+   Source order matters — shared/base rules first, then media queries. */
+
 .login-page {
   display: flex;
   flex-direction: column;
   width: 100%;
   min-height: 100dvh;
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+
+.login-page-hero {
+  width: 100%;
+  min-height: 0;
+  flex: 0 0 auto;
+  box-sizing: border-box;
+}
+
+.login-form-panel {
+  flex: 1 1 auto;
+  min-width: 0;
+  box-sizing: border-box;
+}
+
+@media (max-width: 899px) {
+  .login-page-hero {
+    max-height: min(56vh, 520px);
+    overflow-y: auto;
+    overflow-x: hidden;
+  }
+
+  .login-form-panel {
+    min-height: min(48vh, 520px);
+  }
 }
 
 @media (min-width: 900px) {
   .login-page {
     flex-direction: row;
+    min-height: 100dvh;
+    overflow: hidden;
   }
 
   .login-page-hero {
     width: 620px;
     min-height: 100dvh;
+    max-height: none;
+    overflow: visible;
   }
-}
 
-.login-page-hero {
-  width: 100%;
-  min-height: 38vh;
-  box-sizing: border-box;
+  .login-hero-body {
+    flex: 1 1 auto;
+  }
+
+  .login-form-panel {
+    flex: 1 1 0%;
+    min-height: 100dvh;
+    overflow-y: auto;
+  }
 }
